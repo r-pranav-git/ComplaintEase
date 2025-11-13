@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+<p><strong>Email:</strong> {{ user.email }}</p>
+<p><strong>Phone:</strong> {{ user.phone }}</p>
+<p><strong>Department:</strong> {{ user.department }}</p>
+<a href="{% url 'users:logout' %}">Logout</a>
+{% endblock %}
