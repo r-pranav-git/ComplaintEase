@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import get_user_model
 from .forms import UserRegisterForm
 from .forms import LoginForm
+from django.http import HttpResponse
 
 User = get_user_model()  # custom user model
 
@@ -23,22 +24,40 @@ def register_view(request):
 
 
 # ------------------- LOGIN VIEW (UPDATED) -------------------
+
 def login_view(request):
     form = LoginForm(request.POST or None)
 
+    # show GET to confirm view is used
+    if request.method == "GET":
+        # debug message visible in server logs
+        print("DEBUG: GET /users/login/ view used")
+
     if request.method == "POST":
+        print("DEBUG: POST received:", request.POST)
         if form.is_valid():
-            username = form.cleaned_data['username']
-            password = form.cleaned_data['password']
-
+            username = form.cleaned_data.get("username")
+            password = form.cleaned_data.get("password")
+            print("DEBUG: form valid — username:", username)
             user = authenticate(request, username=username, password=password)
-            if user:
+            if user is not None:
                 login(request, user)
-                return redirect('users:page')
+                role = getattr(user, "role", "") or ""
+                
+                # redirect based on role
+                if role.lower() == "admin":
+                    print("DEBUG: redirecting to admin dashboard")
+                    return redirect("administrators:dashboard")
+                print("DEBUG: redirecting to user page")
+                return redirect("users:page")
             else:
-                messages.error(request, "Invalid username or password.")
+                messages.error(request, "Invalid username or password")
+                print("DEBUG: authenticate returned None")
+        else:
+            messages.error(request, "Form invalid")
+            print("DEBUG: form errors:", form.errors)
 
-    return render(request, 'users/login.html', {'form': form})
+    return render(request, "users/login.html", {"form": form})
 
 # ------------------- LOGOUT VIEW -------------------
 def logout_view(request):

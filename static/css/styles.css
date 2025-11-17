@@ -1,0 +1,23 @@
+/* Simple, clean admin styles */
+.admin-container { max-width: 1100px; margin: 18px auto; padding: 10px; font-family: Arial, sans-serif; color:#222; }
+.admin-header { display:flex; align-items:baseline; justify-content:space-between; gap: 12px; margin-bottom: 18px; }
+.admin-sub { color:#666; font-size:0.95rem; }
+
+.kpi-row { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:18px; }
+.kpi-card { background:#fff; border-radius:8px; padding:14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.kpi-title { font-size:0.95rem; color:#666; }
+.kpi-value { font-size:2rem; font-weight:700; margin:6px 0; color:#2b6cb0; }
+.kpi-foot { color:#888; font-size:0.85rem; }
+
+.charts-row { display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:18px; }
+.chart-card { background:#fff; border-radius:8px; padding:14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); height:320px; }
+.chart-card h3 { margin-top:0; }
+
+.table-row { margin-bottom:18px; }
+.table-card { background:#fff; border-radius:8px; padding:14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+
+.simple-table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+.simple-table th, .simple-table td { padding:8px 10px; border-bottom:1px solid #eee; text-align:left; }
+.simple-table thead th { background:#fafafa; }
+
+.btn-logout { display:inline-block; padding:8px 12px; background:#e53e3e; color:#fff; border-radius:6px; text-decoration:none; }

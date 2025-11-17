@@ -5,9 +5,13 @@ from .models import User
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
     model = User
+
     fieldsets = UserAdmin.fieldsets + (
-        ('Extra', {'fields': ('phone', 'department')}),
+        ('Extra', {'fields': ('phone', 'department', 'role')}),
     )
+
     add_fieldsets = UserAdmin.add_fieldsets + (
-        (None, {'fields': ('phone', 'department')}),
+        ('Extra', {'fields': ('phone', 'department', 'role')}),
     )
+
+    list_display = ("username", "email", "role", "is_staff")

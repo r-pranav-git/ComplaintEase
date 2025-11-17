@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login - ComplaintEase{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+{# show form errors non-field #}
+{{ form.non_field_errors }}
+
+<form method="post" action="">
+    {% csrf_token %}
+
+    <p>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <br><small style="color:red">{{ form.username.errors }}</small>
+        {% endif %}
+    </p>
+
+    <p>
+        <label for="{{ form.password.id_for_label }}">Password:</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <br><small style="color:red">{{ form.password.errors }}</small>
+        {% endif %}
+    </p>
+
+    <button type="submit">Login</button>
+</form>
+{% endblock %}

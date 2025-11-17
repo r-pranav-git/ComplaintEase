@@ -129,3 +129,6 @@ AUTH_USER_MODEL = 'users.User'
 # Login redirects
 LOGIN_REDIRECT_URL = 'users:profile'
 LOGOUT_REDIRECT_URL = 'users:login'
+
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [ BASE_DIR / "static" ]
