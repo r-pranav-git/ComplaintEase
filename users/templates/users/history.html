@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your Complaint History</h2>
+
+<table border="1" cellspacing="0" cellpadding="10">
+    <tr>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.created_at }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+            {% if c.editable_until > now %}
+                <a href="{% url 'users:update_complaint' c.id %}">Edit</a> |
+                <a href="{% url 'users:delete_complaint' c.id %}">Delete</a>
+            {% else %}
+                No changes allowed
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

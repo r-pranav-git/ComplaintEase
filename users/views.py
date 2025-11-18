@@ -6,6 +6,11 @@ from django.contrib.auth import get_user_model
 from .forms import UserRegisterForm
 from .forms import LoginForm
 from django.http import HttpResponse
+from django.utils import timezone
+from datetime import timedelta
+from .models import Complaint
+from .forms import ComplaintForm
+
 
 User = get_user_model()  # custom user model
 
@@ -26,38 +31,30 @@ def register_view(request):
 # ------------------- LOGIN VIEW (UPDATED) -------------------
 
 def login_view(request):
-    form = LoginForm(request.POST or None)
-
-    # show GET to confirm view is used
-    if request.method == "GET":
-        # debug message visible in server logs
-        print("DEBUG: GET /users/login/ view used")
 
     if request.method == "POST":
-        print("DEBUG: POST received:", request.POST)
+        form = LoginForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data.get("username")
             password = form.cleaned_data.get("password")
-            print("DEBUG: form valid — username:", username)
+
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 login(request, user)
                 role = getattr(user, "role", "") or ""
-                
-                # redirect based on role
                 if role.lower() == "admin":
-                    print("DEBUG: redirecting to admin dashboard")
                     return redirect("administrators:dashboard")
-                print("DEBUG: redirecting to user page")
-                return redirect("users:page")
+                return redirect("users:profile")
             else:
                 messages.error(request, "Invalid username or password")
-                print("DEBUG: authenticate returned None")
         else:
             messages.error(request, "Form invalid")
-            print("DEBUG: form errors:", form.errors)
+    else:
+        # IMPORTANT PART → empty form for GET request
+        form = LoginForm()
 
     return render(request, "users/login.html", {"form": form})
+
 
 # ------------------- LOGOUT VIEW -------------------
 def logout_view(request):
@@ -70,7 +67,59 @@ def logout_view(request):
 def profile_view(request):
     return render(request, 'users/profile.html', {'user': request.user})
 
+
+
 @login_required
-def page_view(request):
-    return render(request, 'users/page.html')
+def add_complaint(request):
+    if request.method == "POST":
+        form = ComplaintForm(request.POST)
+        if form.is_valid():
+            complaint = form.save(commit=False)
+            complaint.user = request.user
+            complaint.editable_until = timezone.now() + timedelta(minutes=10) # 10 min edit window
+            complaint.save()
+            return redirect("users:profile")
+    else:
+        form = ComplaintForm()
+
+    return render(request, "users/add_complaint.html", {"form": form})
+
+
+
+
+@login_required
+def history(request):
+    complaints = Complaint.objects.filter(user=request.user).order_by("-created_at")
+    now = timezone.now()
+    return render(request, "users/history.html", {"complaints": complaints, "now": now})
+
+@login_required
+def update_complaint(request, id):
+    complaint = Complaint.objects.get(id=id, user=request.user)
+
+    if timezone.now() > complaint.editable_until:
+        messages.error(request, "You cannot edit this complaint anymore.")
+        return redirect("users:history")
+
+    if request.method == "POST":
+        form = ComplaintForm(request.POST, instance=complaint)
+        if form.is_valid():
+            form.save()
+            return redirect("users:history")
+    else:
+        form = ComplaintForm(instance=complaint)
+
+    return render(request, "users/update_complaint.html", {"form": form})
+
+@login_required
+def delete_complaint(request, id):
+    complaint = Complaint.objects.get(id=id, user=request.user)
+
+    if timezone.now() > complaint.editable_until:
+        messages.error(request, "You cannot delete this complaint anymore.")
+        return redirect("users:history")
+
+    complaint.delete()
+    return redirect("users:history")
+
 

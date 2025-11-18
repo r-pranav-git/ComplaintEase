@@ -2,18 +2,23 @@
 {% block title %}Welcome - ComplaintEase{% endblock %}
 
 {% block content %}
-  <div style="max-width:640px; margin:40px auto; text-align:center;">
+  <div>
     <h2>Welcome to ComplaintEase</h2>
 
-    <p style="margin-top:28px;">
-      <a href="{% url 'users:register' %}" 
-         style="display:inline-block; padding:12px 20px; background:#2b6cb0; color:#fff; border-radius:6px; text-decoration:none;">
+    <p>
+      <a href="{% url 'users:register' %}" >
          Register
       </a>
     </p>
 
-    <p style="margin-top:20px; color:#666;">
-      If you already have an account, use the Register page link to sign up first, then login from there.
+    <p>
+      <a href="{% url 'users:login' %}" >
+         Login
+      </a>
+    </p>
+
+    <p>
+      If you do not have an account, use the Register page link to sign up first, then login from there.
     </p>
   </div>
 {% endblock %}

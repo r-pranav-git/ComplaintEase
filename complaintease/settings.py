@@ -33,6 +33,8 @@ INSTALLED_APPS = [
     'users',
     'administrators',
 ]
+AUTH_USER_MODEL = 'users.User'
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -105,7 +107,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Kolkata'
+
+
 
 USE_I18N = True
 
@@ -122,8 +126,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# Custom user model
-AUTH_USER_MODEL = 'users.User'
+
 
 
 # Login redirects

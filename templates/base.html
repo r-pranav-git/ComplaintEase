@@ -1,36 +1,17 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>{% block title %}ComplaintEase{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <meta charset="utf-8">
+  <title>ComplaintEase</title>
+  {% load static %}
 </head>
 <body>
-    <header>
-        <h1>ComplaintEase</h1>
-    </header>
 
-    <main>
+ 
 
-        <!-- messages block (must be here) -->
-        {% if messages %}
-            <ul class="messages">
-                {% for message in messages %}
-                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
-                        {{ message }}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-        <!-- end messages -->
+  {% block content %}
+  <!-- default empty - children override this -->
+  {% endblock %}
 
-        {% block content %}
-        {% endblock %}
-    </main>
-
-    <footer>
-        <p>&copy; 2025 ComplaintEase</p>
-    </footer>
 </body>
 </html>

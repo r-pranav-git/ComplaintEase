@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Welcome, {{ user.username }}</h2>
+<p><strong>College:</strong> {{ user.college }}</p>
+<p><strong>Department:</strong> {{ user.department }}</p>
 <p><strong>Email:</strong> {{ user.email }}</p>
 <p><strong>Phone:</strong> {{ user.phone }}</p>
-<p><strong>Department:</strong> {{ user.department }}</p>
-<a href="{% url 'users:logout' %}">Logout</a>
+<a href="{% url 'home' %}">Logout</a>
+<p><a href="{% url 'users:add_complaint' %}">Submit a New Complaint</a></p>
+<p><a href="{% url 'users:history' %}">View Complaint History</a></p>
+
 {% endblock %}

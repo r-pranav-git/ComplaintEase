@@ -8,6 +8,9 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('profile/', views.profile_view, name='profile'),
-    path('page/', views.page_view, name='page'), 
+    path("complaint/add/", views.add_complaint, name="add_complaint"),
+    path("history/", views.history, name="history"),
+    path("complaint/update/<int:id>/", views.update_complaint, name="update_complaint"),
+    path("complaint/delete/<int:id>/", views.delete_complaint, name="delete_complaint"),
 ]
 
