@@ -1,139 +1,28 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Admin Dashboard{% endblock %}
+{% extends "base.html" %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<div style="display:flex;">
 
-<div class="admin-container">
+    <!-- SIDEBAR -->
+    <div style="width:250px; background:#f2f2f2; padding:20px; height:100vh;">
+        <h3>Admin Panel</h3>
 
-  <header class="admin-header">
-    <h1>Administrator Dashboard</h1>
-    <div class="admin-sub">Welcome, <strong>{{ request.user.username }}</strong></div>
-  </header>
-
-  <!-- KPI cards -->
-  <section class="kpi-row">
-    <div class="kpi-card">
-      <div class="kpi-title">Total Users</div>
-      <div class="kpi-value">{{ users_count }}</div>
-      <div class="kpi-foot">Active: {{ users_active }}</div>
+        <ul style="list-style:none; padding:0;">
+            <li><a href="{% url 'administrators:all_complaints' %}">View All Complaints</a></li>
+            <li><a href="{% url 'administrators:sentiments' %}">Track Sentiments</a></li>
+            <li><a href="{% url 'administrators:analytics' %}">See Analytics</a></li>
+            <li><a href="{% url 'administrators:manage_users' %}">Manage Users</a></li>
+        </ul>
     </div>
 
-    <div class="kpi-card">
-      <div class="kpi-title">Open Complaints</div>
-      <div class="kpi-value">{{ open_complaints }}</div>
-      <div class="kpi-foot">New this month: {{ new_this_month }}</div>
+    <!-- MAIN CONTENT -->
+    <div style="flex:1; padding:20px;">
+        <h2>Welcome Administrator!</h2>
+
+        <p><b>Total complaints:</b> {{ total }}</p>
+        <p><b>Seen:</b> {{ seen }}</p>
+        <p><b>Unseen:</b> {{ unseen }}</p>
     </div>
 
-    <div class="kpi-card">
-      <div class="kpi-title">Resolved Complaints</div>
-      <div class="kpi-value">{{ resolved_complaints }}</div>
-      <div class="kpi-foot">Resolved this month: {{ resolved_this_month }}</div>
-    </div>
-
-    <div class="kpi-card">
-      <div class="kpi-title">SLA Breaches</div>
-      <div class="kpi-value">{{ sla_breaches }}</div>
-      <div class="kpi-foot">Last 7 days: {{ sla_last7 }}</div>
-    </div>
-  </section>
-
-  <!-- Charts -->
-  <section class="charts-row">
-    <div class="chart-card">
-      <h3>Monthly Complaints</h3>
-      <canvas id="lineChart" height="160"></canvas>
-    </div>
-
-    <div class="chart-card">
-      <h3>By Category</h3>
-      <canvas id="doughnutChart" height="160"></canvas>
-    </div>
-  </section>
-
-  <!-- Recent items -->
-  <section class="table-row">
-    <div class="table-card">
-      <h3>Recent Complaints</h3>
-      <table class="simple-table">
-        <thead>
-          <tr><th>ID</th><th>User</th><th>Category</th><th>Status</th><th>Created</th></tr>
-        </thead>
-        <tbody>
-          {% for c in recent_complaints %}
-          <tr>
-            <td>{{ c.id }}</td>
-            <td>{{ c.user }}</td>
-            <td>{{ c.category }}</td>
-            <td>{{ c.status }}</td>
-            <td>{{ c.created }}</td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="5">No complaints found</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer style="margin-top:24px">
-    <a class="btn-logout" href="{% url 'users:logout' %}">Logout</a>
-  </footer>
 </div>
-
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-  // Line chart (monthly_counts)
-  const months = {{ monthly_labels|safe }};
-  const monthlyCounts = {{ monthly_counts|safe }};
-
-  new Chart(document.getElementById('lineChart'), {
-    type: 'line',
-    data: {
-      labels: months,
-      datasets: [{
-        label: 'Complaints',
-        data: monthlyCounts,
-        fill: true,
-        tension: 0.3,
-        borderWidth: 2,
-        pointRadius: 3,
-        backgroundColor: 'rgba(54,162,235,0.08)',
-        borderColor: 'rgba(54,162,235,1)'
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true } }
-    }
-  });
-
-  // Doughnut chart (categories)
-  const categories = {{ category_labels|safe }};
-  const categoryCounts = {{ category_counts|safe }};
-
-  new Chart(document.getElementById('doughnutChart'), {
-    type: 'doughnut',
-    data: {
-      labels: categories,
-      datasets: [{
-        data: categoryCounts,
-        backgroundColor: [
-          '#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc949'
-        ]
-      }]
-    },
-    options: {
-      plugins: { legend: { position: 'bottom' } },
-      responsive: true,
-      maintainAspectRatio: false
-    }
-  });
-</script>
-
 {% endblock %}

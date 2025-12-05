@@ -10,6 +10,7 @@ from django.utils import timezone
 from datetime import timedelta
 from .models import Complaint
 from .forms import ComplaintForm
+from textblob import TextBlob
 
 
 User = get_user_model()  # custom user model
@@ -42,18 +43,22 @@ def login_view(request):
             if user is not None:
                 login(request, user)
                 role = getattr(user, "role", "") or ""
-                if role.lower() == "admin":
+
+                print("ROLE CHECK:", role)  # debug
+
+                if role.lower() in ["admin", "administrator"]:
                     return redirect("administrators:dashboard")
+
                 return redirect("users:profile")
             else:
                 messages.error(request, "Invalid username or password")
         else:
             messages.error(request, "Form invalid")
     else:
-        # IMPORTANT PART → empty form for GET request
         form = LoginForm()
 
     return render(request, "users/login.html", {"form": form})
+
 
 
 # ------------------- LOGOUT VIEW -------------------
@@ -69,6 +74,7 @@ def profile_view(request):
 
 
 
+
 @login_required
 def add_complaint(request):
     if request.method == "POST":
@@ -76,9 +82,23 @@ def add_complaint(request):
         if form.is_valid():
             complaint = form.save(commit=False)
             complaint.user = request.user
-            complaint.editable_until = timezone.now() + timedelta(minutes=10) # 10 min edit window
+            
+            # ****** SENTIMENT ANALYSIS *******
+            text = complaint.description
+            blob = TextBlob(text)
+            polarity = blob.sentiment.polarity  # -1 to +1
+
+            if polarity > 0:
+                complaint.sentiment = "positive"
+            elif polarity < 0:
+                complaint.sentiment = "negative"
+            else:
+                complaint.sentiment = "neutral"
+            # ***********************************
+
+            complaint.editable_until = timezone.now() + timedelta(minutes=10)
             complaint.save()
-            return redirect("users:profile")
+            return redirect("users:history")
     else:
         form = ComplaintForm()
 

@@ -15,6 +15,11 @@ class Complaint(models.Model):
         choices=[("unseen", "Unseen"), ("seen", "Seen")],
         default="unseen"
     )
+    sentiment = models.CharField(
+        max_length=20,
+        choices=[("positive", "Positive"), ("neutral", "Neutral"), ("negative", "Negative")],
+        default="neutral"
+    )
 
     # allow edit/delete for 10 minutes
     editable_until = models.DateTimeField(null=True, blank=True)
@@ -36,6 +41,8 @@ class User(AbstractUser):
     phone = models.CharField(max_length=20, blank=True, null=True)
     department = models.CharField(max_length=100, blank=True, null=True)
     college = models.CharField(max_length=150, blank=True, null=True)
+    
+
 
 
     def __str__(self):

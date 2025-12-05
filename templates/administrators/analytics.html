@@ -1,0 +1,24 @@
+{% extends "administrators/dashboard.html" %}
+{% block content %}
+<h2>Complaint Sentiment Chart</h2>
+
+<canvas id="barChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var ctx = document.getElementById('barChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Positive', 'Neutral', 'Negative'],
+        datasets: [{
+            label: 'Complaints',
+            data: [{{ positive }}, {{ neutral }}, {{ negative }}],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+{% endblock %}
