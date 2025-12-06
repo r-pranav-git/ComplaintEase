@@ -1,11 +1,33 @@
-{% extends "administrators/dashboard.html" %}
-{% block content %}
-<h2>Registered Users</h2>
+{% extends "administrators/base.html" %}
+{% block admin_content %}
+<h2 style="margin-bottom: 2rem;">Registered Users</h2>
 
-<ul>
-{% for u in users %}
-    <li>{{ u.username }} — {{ u.email }} — {{ u.role }}</li>
-{% endfor %}
-</ul>
-
+<div class="card">
+    <div class="table-responsive">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td><strong>{{ u.username }}</strong></td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="badge"
+                            style="background: var(--bg-body); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">{{
+                            u.role }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center" style="padding: 2rem;">No users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

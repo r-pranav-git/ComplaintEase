@@ -1,23 +1,60 @@
-{% extends "administrators/dashboard.html" %}
-{% block content %}
-<h2>Complaint Sentiment Chart</h2>
+{% extends "administrators/base.html" %}
+{% block admin_content %}
+<h2 style="margin-bottom: 2rem;">Analytics</h2>
 
-<canvas id="barChart"></canvas>
+<div class="card" style="max-width: 800px;">
+    <h3 class="card-title">Complaint Sentiment Chart</h3>
+    <div style="position: relative; height: 400px; width: 100%;">
+        <canvas id="barChart"></canvas>
+    </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-var ctx = document.getElementById('barChart').getContext('2d');
+    var ctx = document.getElementById('barChart').getContext('2d');
 
-new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: ['Positive', 'Neutral', 'Negative'],
-        datasets: [{
-            label: 'Complaints',
-            data: [{{ positive }}, {{ neutral }}, {{ negative }}],
-            borderWidth: 1
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Positive', 'Neutral', 'Negative'],
+            datasets: [{
+                label: 'Complaints',
+                data: [{{ positive }}, {{ neutral }}, {{ negative }}],
+        backgroundColor: [
+        'rgba(16, 185, 129, 0.6)', // Green
+        'rgba(107, 114, 128, 0.6)', // Gray
+        'rgba(239, 68, 68, 0.6)'    // Red
+    ],
+        borderColor: [
+        'rgba(16, 185, 129, 1)',
+        'rgba(107, 114, 128, 1)',
+        'rgba(239, 68, 68, 1)'
+    ],
+        borderWidth: 1
         }]
+    },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    display: false
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
     }
 });
 </script>

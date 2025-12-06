@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - ComplaintEase{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div style="margin-bottom: 2rem;">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); font-weight: 700;">Admin Panel</h3>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'administrators:dashboard' %}"
+                        class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+                </li>
+                <li><a href="{% url 'administrators:all_complaints' %}"
+                        class="{% if request.resolver_match.url_name == 'all_complaints' %}active{% endif %}">All
+                        Complaints</a></li>
+                <li><a href="{% url 'administrators:sentiments' %}"
+                        class="{% if request.resolver_match.url_name == 'sentiments' %}active{% endif %}">Sentiment
+                        Analysis</a></li>
+                <li><a href="{% url 'administrators:analytics' %}"
+                        class="{% if request.resolver_match.url_name == 'analytics' %}active{% endif %}">Analytics</a>
+                </li>
+                <li><a href="{% url 'administrators:manage_users' %}"
+                        class="{% if request.resolver_match.url_name == 'manage_users' %}active{% endif %}">Manage
+                        Users</a></li>
+            </ul>
+        </nav>
+
+        <div style="margin-top: auto; padding-top: 2rem;">
+            <a href="{% url 'home' %}" style="color: var(--text-muted); font-size: 0.9rem;">&larr; Back to Home</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+        {% block admin_content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}

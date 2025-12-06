@@ -1,24 +1,58 @@
 {% extends "base.html" %}
-{% block title %}Welcome - ComplaintEase{% endblock %}
+{% block title %}ComplaintEase - Modern Resolution Platform{% endblock %}
 
 {% block content %}
-  <div>
-    <h2>Welcome to ComplaintEase</h2>
+<div class="hero-wrapper">
+  <!-- Blobs for background ambiance -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
-    <p>
-      <a href="{% url 'users:register' %}" >
-         Register
-      </a>
+  <div class="hero-text-side animate-fade-in">
+    <h1 class="hero-title-v2">
+      Resolve issues, <br>
+      <span style="color: var(--primary-color);">effortlessly.</span>
+    </h1>
+    <p class="hero-subtitle-v2 animate-fade-in animate-delay-100">
+      Streamline your complaint management process with our intuitive platform.
+      Designed for speed, transparency, and results.
     </p>
 
-    <p>
-      <a href="{% url 'users:login' %}" >
-         Login
-      </a>
-    </p>
-
-    <p>
-      If you do not have an account, use the Register page link to sign up first, then login from there.
-    </p>
+    <div class="animate-fade-in animate-delay-200" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      {% if user.is_authenticated %}
+      <a href="{% url 'administrators:dashboard' %}" class="btn btn-primary" style="padding: 0.8rem 2rem;">Go to
+        Dashboard</a>
+      {% else %}
+      <a href="{% url 'users:register' %}" class="btn btn-primary" style="padding: 0.8rem 2rem;">Get Started Free</a>
+      <a href="{% url 'users:login' %}" class="btn btn-secondary" style="padding: 0.8rem 2rem;">Sign In</a>
+      {% endif %}
+    </div>
   </div>
+
+  <div class="hero-visual-side animate-fade-in animate-delay-300">
+    <div class="blob-visual">
+      <div style="text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">✨</div>
+        <div style="font-size: 1rem; font-weight: 500; color: var(--text-main);">Simple & Fast</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container features-grid-v2 animate-fade-in animate-delay-300">
+  <div class="feature-item-v2">
+    <div class="feature-icon-v2">⚡</div>
+    <h3>Lightning Fast</h3>
+    <p>Submit and track complaints in seconds. Real-time updates keep everyone in the loop.</p>
+  </div>
+  <div class="feature-item-v2">
+    <div class="feature-icon-v2">🔒</div>
+    <h3>Secure by Design</h3>
+    <p>Your data is protected with enterprise-grade security standards and encryption.</p>
+  </div>
+  <div class="feature-item-v2">
+    <div class="feature-icon-v2">📊</div>
+    <h3>Actionable Insights</h3>
+    <p>Admins get powerful analytics to spot trends and improve resolution times.</p>
+  </div>
+</div>
 {% endblock %}

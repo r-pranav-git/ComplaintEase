@@ -1,12 +1,39 @@
 {% extends "base.html" %}
-{% block content %}
-<h2>Welcome, {{ user.username }}</h2>
-<p><strong>College:</strong> {{ user.college }}</p>
-<p><strong>Department:</strong> {{ user.department }}</p>
-<p><strong>Email:</strong> {{ user.email }}</p>
-<p><strong>Phone:</strong> {{ user.phone }}</p>
-<a href="{% url 'home' %}">Logout</a>
-<p><a href="{% url 'users:add_complaint' %}">Submit a New Complaint</a></p>
-<p><a href="{% url 'users:history' %}">View Complaint History</a></p>
+{% block title %}My Profile - ComplaintEase{% endblock %}
 
+{% block content %}
+<div class="container" style="max-width: 800px; padding-top: 2rem;">
+    <div class="card">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <h2 style="color: var(--text-main); margin: 0;">My Profile</h2>
+            <span class="badge"
+                style="background: var(--bg-body); padding: 0.5rem 1rem; border-radius: 2rem; color: var(--text-muted);">{{
+                user.username }}</span>
+        </div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <h4
+                    style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                    Contact Info</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Phone:</strong> {{ user.phone|default:"Not provided" }}</p>
+            </div>
+            <div>
+                <h4
+                    style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                    Academic Details</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>College:</strong> {{ user.college|default:"-" }}</p>
+                <p><strong>Department:</strong> {{ user.department|default:"-" }}</p>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+            <a href="{% url 'users:add_complaint' %}" class="btn btn-primary">Submit New Complaint</a>
+            <a href="{% url 'users:history' %}" class="btn btn-secondary">View Complaint History</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

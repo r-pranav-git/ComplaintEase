@@ -2,30 +2,42 @@
 {% block title %}Login - ComplaintEase{% endblock %}
 
 {% block content %}
-<h2>Login</h2>
+<div class="container" style="max-width: 500px; padding-top: 2rem;">
+    <div class="card">
+        <h2 class="text-center" style="margin-bottom: 2rem; color: var(--primary-color);">Login</h2>
 
-{# show form errors non-field #}
-{{ form.non_field_errors }}
-
-<form method="post" action="">
-    {% csrf_token %}
-
-    <p>
-        <label for="{{ form.username.id_for_label }}">Username:</label>
-        {{ form.username }}
-        {% if form.username.errors %}
-            <br><small style="color:red">{{ form.username.errors }}</small>
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">
+            {{ form.non_field_errors }}
+        </div>
         {% endif %}
-    </p>
 
-    <p>
-        <label for="{{ form.password.id_for_label }}">Password:</label>
-        {{ form.password }}
-        {% if form.password.errors %}
-            <br><small style="color:red">{{ form.password.errors }}</small>
-        {% endif %}
-    </p>
+        <form method="post" action="">
+            {% csrf_token %}
 
-    <button type="submit">Login</button>
-</form>
+            <div class="form-group">
+                <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                <small style="color: var(--danger-color);">{{ form.username.errors }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                <small style="color: var(--danger-color);">{{ form.password.errors }}</small>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+
+        <p class="text-center mt-4" style="color: var(--text-muted); font-size: 0.9rem;">
+            Don't have an account? <a href="{% url 'users:register' %}"
+                style="color: var(--primary-color); font-weight: 500;">Register here</a>
+        </p>
+    </div>
+</div>
 {% endblock %}

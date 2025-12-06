@@ -1,17 +1,51 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>ComplaintEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ComplaintEase{% endblock %}</title>
   {% load static %}
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
 
- 
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="{% url 'home' %}" class="nav-brand">ComplaintEase</a>
+      <div class="nav-links">
+        <a href="{% url 'home' %}" class="nav-link">Home</a>
+        {% if user.is_authenticated %}
+          <span class="nav-link">Hello, {{ user.username }}</span>
+          <a href="{% url 'users:logout' %}" class="btn btn-primary">Logout</a>
+        {% else %}
+          <a href="{% url 'users:login' %}" class="nav-link">Login</a>
+          <a href="{% url 'users:register' %}" class="btn btn-primary">Get Started</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
 
-  {% block content %}
-  <!-- default empty - children override this -->
-  {% endblock %}
+  <!-- Main Content -->
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; {% now "Y" %} ComplaintEase. All rights reserved.</p>
+    </div>
+  </footer>
 
 </body>
 </html>

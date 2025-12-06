@@ -1,28 +1,23 @@
-{% extends "base.html" %}
+{% extends "administrators/base.html" %}
 
-{% block content %}
-<div style="display:flex;">
+{% block admin_content %}
+<div style="margin-bottom: 2rem;">
+    <h2 style="color: var(--text-main);">Dashboard Overview</h2>
+    <p style="color: var(--text-muted);">Welcome back, {{ user.username }}!</p>
+</div>
 
-    <!-- SIDEBAR -->
-    <div style="width:250px; background:#f2f2f2; padding:20px; height:100vh;">
-        <h3>Admin Panel</h3>
-
-        <ul style="list-style:none; padding:0;">
-            <li><a href="{% url 'administrators:all_complaints' %}">View All Complaints</a></li>
-            <li><a href="{% url 'administrators:sentiments' %}">Track Sentiments</a></li>
-            <li><a href="{% url 'administrators:analytics' %}">See Analytics</a></li>
-            <li><a href="{% url 'administrators:manage_users' %}">Manage Users</a></li>
-        </ul>
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span class="kpi-title">Total Complaints</span>
+        <span class="kpi-value" style="color: var(--primary-color);">{{ total }}</span>
     </div>
-
-    <!-- MAIN CONTENT -->
-    <div style="flex:1; padding:20px;">
-        <h2>Welcome Administrator!</h2>
-
-        <p><b>Total complaints:</b> {{ total }}</p>
-        <p><b>Seen:</b> {{ seen }}</p>
-        <p><b>Unseen:</b> {{ unseen }}</p>
+    <div class="kpi-card">
+        <span class="kpi-title">Resolved</span>
+        <span class="kpi-value" style="color: var(--secondary-color);">{{ seen }}</span>
     </div>
-
+    <div class="kpi-card">
+        <span class="kpi-title">Pending</span>
+        <span class="kpi-value" style="color: var(--text-main);">{{ unseen }}</span>
+    </div>
 </div>
 {% endblock %}

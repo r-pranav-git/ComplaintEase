@@ -1,10 +1,26 @@
-{% extends "administrators/dashboard.html" %}
-{% block content %}
+{% extends "administrators/base.html" %}
+{% block admin_content %}
+<h2 style="margin-bottom: 2rem;">Sentiment Analysis Summary</h2>
 
-<h2>Sentiment Summary</h2>
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <span class="kpi-title">Positive Feedback</span>
+        <span class="kpi-value" style="color: var(--secondary-color);">{{ positive }}</span>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-title">Neutral Feedback</span>
+        <span class="kpi-value" style="color: var(--text-muted);">{{ neutral }}</span>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-title">Negative Feedback</span>
+        <span class="kpi-value" style="color: var(--danger-color);">{{ negative }}</span>
+    </div>
+</div>
 
-<p><b>Positive:</b> {{ positive }}</p>
-<p><b>Neutral:</b> {{ neutral }}</p>
-<p><b>Negative:</b> {{ negative }}</p>
-
+<div class="card mt-4">
+    <h3 class="card-title">Analysis Overview</h3>
+    <p style="color: var(--text-muted);">
+        This summary reflects the automated sentiment analysis of all complaint descriptions submitted to the system.
+    </p>
+</div>
 {% endblock %}

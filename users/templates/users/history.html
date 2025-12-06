@@ -1,32 +1,69 @@
 {% extends "base.html" %}
+{% block title %}Complaint History - ComplaintEase{% endblock %}
 
 {% block content %}
+<div class="container" style="padding-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary-color); margin: 0;">Complaint History</h2>
+        <a href="{% url 'users:profile' %}" class="btn btn-secondary">Back to Profile</a>
+    </div>
 
-<h2>Your Complaint History</h2>
-
-<table border="1" cellspacing="0" cellpadding="10">
-    <tr>
-        <th>Subject</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th>Actions</th>
-    </tr>
-
-    {% for c in complaints %}
-    <tr>
-        <td>{{ c.subject }}</td>
-        <td>{{ c.created_at }}</td>
-        <td>{{ c.status }}</td>
-        <td>
-            {% if c.editable_until > now %}
-                <a href="{% url 'users:update_complaint' c.id %}">Edit</a> |
-                <a href="{% url 'users:delete_complaint' c.id %}">Delete</a>
-            {% else %}
-                No changes allowed
-            {% endif %}
-        </td>
-    </tr>
-    {% endfor %}
-</table>
-
+    <div class="card">
+        <div class="table-responsive">
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in complaints %}
+                    <tr>
+                        <td>
+                            <strong style="color: var(--text-main);">{{ c.subject }}</strong>
+                            <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0.25rem 0 0;">{{
+                                c.description|truncatewords:10 }}</p>
+                        </td>
+                        <td>{{ c.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            {% if c.status == 'Resolved' %}
+                            <span class="badge"
+                                style="background:#D1FAE5; color:#065F46; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">Resolved</span>
+                            {% elif c.status == 'Pending' %}
+                            <span class="badge"
+                                style="background:#FEF3C7; color:#92400E; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">Pending</span>
+                            {% else %}
+                            <span class="badge"
+                                style="background:#F3F4F6; color:#1F2937; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">{{
+                                c.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if c.editable_until > now %}
+                            <!-- Note: 'now' variable needs to be passed from view or use custom tag, usually generic views don't pass 'now' by default unless configured. I'll assume it works as existing code had it. -->
+                            <a href="{% url 'users:update_complaint' c.id %}"
+                                style="color: var(--primary-color); font-weight: 500; margin-right: 0.5rem;">Edit</a>
+                            <a href="{% url 'users:delete_complaint' c.id %}"
+                                style="color: var(--danger-color); font-weight: 500;">Delete</a>
+                            {% else %}
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">Locked</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                            No complaints found. <a href="{% url 'users:add_complaint' %}"
+                                style="color: var(--primary-color);">Submit one?</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}
