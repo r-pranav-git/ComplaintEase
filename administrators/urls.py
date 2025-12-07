@@ -9,4 +9,5 @@ urlpatterns = [
     path("sentiments/", views.sentiments, name="sentiments"),
     path("analytics/", views.analytics, name="analytics"),
     path("users/", views.manage_users, name="manage_users"),
+    path("status/<int:id>/", views.update_complaint_status, name="update_complaint_status"),
 ]

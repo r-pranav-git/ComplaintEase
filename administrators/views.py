@@ -17,7 +17,7 @@ def dashboard(request):
 
 @admin_required
 def all_complaints(request):
-    complaints = Complaint.objects.all().order_by("-created_at")
+    complaints = Complaint.objects.select_related('user').all().order_by("-created_at")
     return render(request, "administrators/all_complaints.html", {"complaints": complaints})
 
 @admin_required
@@ -50,4 +50,21 @@ def analytics(request):
 def manage_users(request):
     users = User.objects.all()
     return render(request, "administrators/manage_users.html", {"users": users})
+
+
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib import messages
+
+@admin_required
+def update_complaint_status(request, id):
+    if request.method == "POST":
+        complaint = get_object_or_404(Complaint, id=id)
+        new_status = request.POST.get("status")
+        if new_status in ["Pending", "In Progress", "Resolved"]:
+            complaint.status = new_status
+            complaint.save()
+            messages.success(request, f"Status updated to {new_status}")
+        else:
+            messages.error(request, "Invalid status")
+    return redirect("administrators:all_complaints")
 

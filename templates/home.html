@@ -1,58 +1,78 @@
 {% extends "base.html" %}
-{% block title %}ComplaintEase - Modern Resolution Platform{% endblock %}
+{% block title %}Welcome - ComplaintEase{% endblock %}
 
 {% block content %}
-<div class="hero-wrapper">
-  <!-- Blobs for background ambiance -->
+<!-- Decorative Background Blobs -->
+<div
+  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; pointer-events: none;">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
+</div>
 
-  <div class="hero-text-side animate-fade-in">
+<!-- Hero Section V2 -->
+<div class="container hero-wrapper animate-fade-in">
+  <div class="hero-text-side">
     <h1 class="hero-title-v2">
-      Resolve issues, <br>
-      <span style="color: var(--primary-color);">effortlessly.</span>
+      Complaints, <br>
+      <span style="color: var(--primary-color);">Simplified.</span>
     </h1>
     <p class="hero-subtitle-v2 animate-fade-in animate-delay-100">
-      Streamline your complaint management process with our intuitive platform.
-      Designed for speed, transparency, and results.
+      Experience the future of complaint management. Fast, efficient, and transparent resolution for everyone.
+      Join thousands of satisfied users today.
     </p>
 
     <div class="animate-fade-in animate-delay-200" style="display: flex; gap: 1rem; flex-wrap: wrap;">
       {% if user.is_authenticated %}
-      <a href="{% url 'administrators:dashboard' %}" class="btn btn-primary" style="padding: 0.8rem 2rem;">Go to
-        Dashboard</a>
+      <a href="{% url 'administrators:dashboard' %}" class="btn btn-primary"
+        style="padding: 0.8rem 2rem; font-size: 1.1rem; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);">
+        Go to Dashboard
+      </a>
       {% else %}
-      <a href="{% url 'users:register' %}" class="btn btn-primary" style="padding: 0.8rem 2rem;">Get Started Free</a>
-      <a href="{% url 'users:login' %}" class="btn btn-secondary" style="padding: 0.8rem 2rem;">Sign In</a>
+      <a href="{% url 'users:register' %}" class="btn btn-primary"
+        style="padding: 0.8rem 2rem; font-size: 1.1rem; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);">
+        Get Started
+      </a>
+      <a href="{% url 'users:login' %}" class="btn btn-secondary"
+        style="padding: 0.8rem 2rem; font-size: 1.1rem; background: white;">
+        Login
+      </a>
       {% endif %}
     </div>
   </div>
 
-  <div class="hero-visual-side animate-fade-in animate-delay-300">
+  <div class="hero-visual-side animate-fade-in animate-delay-200">
+    <!-- Abstract Visual Representation -->
     <div class="blob-visual">
-      <div style="text-align: center;">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">✨</div>
-        <div style="font-size: 1rem; font-weight: 500; color: var(--text-main);">Simple & Fast</div>
-      </div>
+      <span style="font-size: 3rem;">🚀</span>
     </div>
   </div>
 </div>
 
-<div class="container features-grid-v2 animate-fade-in animate-delay-300">
-  <div class="feature-item-v2">
-    <div class="feature-icon-v2">⚡</div>
-    <h3>Lightning Fast</h3>
-    <p>Submit and track complaints in seconds. Real-time updates keep everyone in the loop.</p>
-  </div>
-  <div class="feature-item-v2">
-    <div class="feature-icon-v2">🔒</div>
-    <h3>Secure by Design</h3>
-    <p>Your data is protected with enterprise-grade security standards and encryption.</p>
-  </div>
-  <div class="feature-item-v2">
-    <div class="feature-icon-v2">📊</div>
-    <h3>Actionable Insights</h3>
-    <p>Admins get powerful analytics to spot trends and improve resolution times.</p>
+<!-- Features Section V2 -->
+<div class="container" style="margin-bottom: 6rem;">
+  <div class="features-grid-v2 animate-fade-in animate-delay-300">
+
+    <div class="feature-item-v2">
+      <div class="feature-icon-v2">⚡</div>
+      <h3>Lightning Fast</h3>
+      <p>Real-time tracking and instant notifications ensure your voice is heard immediately. No more waiting in the
+        dark.</p>
+    </div>
+
+    <div class="feature-item-v2">
+      <div class="feature-icon-v2">🛡️</div>
+      <h3>Secure & Private</h3>
+      <p>Enterprise-grade encryption keeps your data safe. We prioritize your privacy and anonymity where it matters.
+      </p>
+    </div>
+
+    <div class="feature-item-v2">
+      <div class="feature-icon-v2">📊</div>
+      <h3>Smart Analytics</h3>
+      <p>Powerful insights and sentiment analysis help administrators understand patterns and resolve root causes
+        effectively.</p>
+    </div>
+
   </div>
 </div>
 {% endblock %}

@@ -1,39 +1,113 @@
-{% extends "base.html" %}
-{% block title %}My Profile - ComplaintEase{% endblock %}
+<!doctype html>
+<html lang="en">
 
-{% block content %}
-<div class="container" style="max-width: 800px; padding-top: 2rem;">
-    <div class="card">
-        <div
-            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
-            <h2 style="color: var(--text-main); margin: 0;">My Profile</h2>
-            <span class="badge"
-                style="background: var(--bg-body); padding: 0.5rem 1rem; border-radius: 2rem; color: var(--text-muted);">{{
-                user.username }}</span>
-        </div>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ComplaintEase</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
 
-        <div
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-            <div>
-                <h4
-                    style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-                    Contact Info</h4>
-                <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> {{ user.email }}</p>
-                <p><strong>Phone:</strong> {{ user.phone|default:"Not provided" }}</p>
-            </div>
-            <div>
-                <h4
-                    style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-                    Academic Details</h4>
-                <p style="margin-bottom: 0.5rem;"><strong>College:</strong> {{ user.college|default:"-" }}</p>
-                <p><strong>Department:</strong> {{ user.department|default:"-" }}</p>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand">ComplaintEase</a>
+
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+
+                <!-- Correct dynamic username -->
+                <span class="nav-link">Hello, {{ user.username }}</span>
+
+                <a href="/users/logout/" class="btn btn-primary">Logout</a>
             </div>
         </div>
+    </nav>
 
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
-            <a href="{% url 'users:add_complaint' %}" class="btn btn-primary">Submit New Complaint</a>
-            <a href="{% url 'users:history' %}" class="btn btn-secondary">View Complaint History</a>
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="container" style="max-width: 800px; padding-top: 2rem;">
+            <div class="card">
+
+                <!-- Header -->
+                <div style="
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 2rem; 
+            border-bottom: 1px solid var(--border-color); 
+            padding-bottom: 1rem;">
+
+                    <h2 style="color: var(--text-main); margin: 0;">My Profile</h2>
+
+                    <!-- Correct dynamic username -->
+                    <span class="badge"
+                        style="background: var(--bg-body); padding: 0.5rem 1rem; border-radius: 2rem; color: var(--text-muted);">
+                        {{ user.username }}
+                    </span>
+                </div>
+
+                <!-- PROFILE INFO -->
+                <div style="
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 2rem; 
+            margin-bottom: 2rem;">
+
+                    <!-- Contact Info -->
+                    <div>
+                        <h4
+                            style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                            Contact Info
+                        </h4>
+
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong>Email:</strong> {{ user.email }}
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong> {{ user.phone }}
+                        </p>
+                    </div>
+
+                    <!-- Academic Info -->
+                    <div>
+                        <h4
+                            style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                            Academic Details
+                        </h4>
+
+                        <p style="margin-bottom: 0.5rem;">
+                            <strong>College:</strong> {{ user.college }}
+                        </p>
+
+                        <p>
+                            <strong>Department:</strong> {{ user.department }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <a href="/users/complaint/add/" class="btn btn-primary">Submit New Complaint</a>
+                    <a href="/users/history/" class="btn btn-secondary">View Complaint History</a>
+                </div>
+
+            </div>
         </div>
-    </div>
-</div>
-{% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ComplaintEase. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

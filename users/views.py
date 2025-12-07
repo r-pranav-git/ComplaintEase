@@ -109,7 +109,7 @@ def add_complaint(request):
 
 @login_required
 def history(request):
-    complaints = Complaint.objects.filter(user=request.user).order_by("-created_at")
+    complaints = Complaint.objects.select_related('user').filter(user=request.user).order_by("-created_at")
     now = timezone.now()
     return render(request, "users/history.html", {"complaints": complaints, "now": now})
 

@@ -3,64 +3,102 @@
 
 {% block content %}
 <div class="container" style="padding-top: 2rem;">
+
+    <!-- Header row -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <h2 style="color: var(--primary-color); margin: 0;">Complaint History</h2>
         <a href="{% url 'users:profile' %}" class="btn btn-secondary">Back to Profile</a>
     </div>
 
+    <!-- Table card -->
     <div class="card">
         <div class="table-responsive">
             <table class="simple-table">
                 <thead>
                     <tr>
-                        <th style="width: 40%;">Subject</th>
+                        <th style="width: 40%;">Subject & Description</th>
                         <th>Date</th>
                         <th>Status</th>
-                        <th>Actions</th>
+                        <th style="min-width: 140px;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
+
                     {% for c in complaints %}
                     <tr>
+                        <!-- Subject + short description -->
                         <td>
-                            <strong style="color: var(--text-main);">{{ c.subject }}</strong>
-                            <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0.25rem 0 0;">{{
-                                c.description|truncatewords:10 }}</p>
+                            <strong style="color: var(--text-main); display:block;">
+                                {{ c.subject }}
+                            </strong>
+                            <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0.25rem 0 0;">
+                                {{ c.description|truncatewords:12 }}
+                            </p>
                         </td>
-                        <td>{{ c.created_at|date:"M d, Y" }}</td>
+
+                        <!-- Date -->
                         <td>
-                            {% if c.status == 'Resolved' %}
+                            {{ c.created_at|date:"M d, Y" }}
+                        </td>
+
+                        <!-- Status badge -->
+                        <td>
+                            {# Adjust these strings if your status values differ #}
+                            {% if c.status == 'unseen' %}
                             <span class="badge"
-                                style="background:#D1FAE5; color:#065F46; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">Resolved</span>
-                            {% elif c.status == 'Pending' %}
+                                style="background:#DBEAFE; color:#1D4ED8; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">
+                                New
+                            </span>
+                            {% elif c.status == 'seen' %}
                             <span class="badge"
-                                style="background:#FEF3C7; color:#92400E; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">Pending</span>
+                                style="background:#FEF3C7; color:#92400E; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">
+                                In Review
+                            </span>
+                            {% elif c.status == 'resolved' %}
+                            <span class="badge"
+                                style="background:#D1FAE5; color:#065F46; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">
+                                Resolved
+                            </span>
                             {% else %}
+                            {# Fallback – if you have choices, this will show the human-readable label #}
                             <span class="badge"
-                                style="background:#F3F4F6; color:#1F2937; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">{{
-                                c.status }}</span>
+                                style="background:#F3F4F6; color:#1F2937; padding:0.25rem 0.75rem; border-radius:1rem; font-size:0.875rem;">
+                                {{ c.get_status_display|default:c.status }}
+                            </span>
                             {% endif %}
                         </td>
+
+                        <!-- Actions -->
                         <td>
-                            {% if c.editable_until > now %}
-                            <!-- Note: 'now' variable needs to be passed from view or use custom tag, usually generic views don't pass 'now' by default unless configured. I'll assume it works as existing code had it. -->
+                            {# Allow editing/deleting only while complaint is "unseen" (not yet processed) #}
+                            {% if c.status == 'unseen' %}
                             <a href="{% url 'users:update_complaint' c.id %}"
-                                style="color: var(--primary-color); font-weight: 500; margin-right: 0.5rem;">Edit</a>
+                                style="color: var(--primary-color); font-weight: 500; margin-right: 0.5rem;">
+                                Edit
+                            </a>
                             <a href="{% url 'users:delete_complaint' c.id %}"
-                                style="color: var(--danger-color); font-weight: 500;">Delete</a>
+                                style="color: var(--danger-color); font-weight: 500;">
+                                Delete
+                            </a>
                             {% else %}
-                            <span style="color: var(--text-muted); font-size: 0.875rem;">Locked</span>
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">
+                                Locked
+                            </span>
                             {% endif %}
                         </td>
                     </tr>
+
                     {% empty %}
                     <tr>
                         <td colspan="4" class="text-center" style="padding: 2rem; color: var(--text-muted);">
-                            No complaints found. <a href="{% url 'users:add_complaint' %}"
-                                style="color: var(--primary-color);">Submit one?</a>
+                            No complaints found.
+                            <a href="{% url 'users:add_complaint' %}" style="color: var(--primary-color);">
+                                Submit one?
+                            </a>
                         </td>
                     </tr>
                     {% endfor %}
+
                 </tbody>
             </table>
         </div>

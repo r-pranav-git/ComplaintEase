@@ -9,11 +9,11 @@ class Complaint(models.Model):
     description = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
-    # status: seen / unseen by admin
+    # status: Workflow status
     status = models.CharField(
         max_length=20,
-        choices=[("unseen", "Unseen"), ("seen", "Seen")],
-        default="unseen"
+        choices=[("Pending", "Pending"), ("In Progress", "In Progress"), ("Resolved", "Resolved")],
+        default="Pending"
     )
     sentiment = models.CharField(
         max_length=20,
